@@ -1,1 +1,114 @@
-<\!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夢日記をつけるウェブアプリ</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}h1{font-size:2.5rem;margin-bottom:.5rem}.sub{color:#94a3b8;margin-bottom:2rem}.badge{display:inline-block;padding:.4rem 1rem;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:999px;color:#38bdf8;font-size:.85rem;margin-bottom:1.5rem}.desc{max-width:400px;color:#94a3b8;line-height:1.8}.wip{margin-top:2rem;padding:1rem 2rem;background:rgba(255,255,255,.05);border-radius:8px;font-size:.85rem;color:#64748b}</style></head><body><div style="font-size:4rem;margin-bottom:1rem">🚧</div><h1>💤 夢日記 夢日記をつけるウェブアプリ</h1><p class="sub">dream-diary</p><div class="badge">開発中</div><p class="desc">このアプリは現在開発中です。もうすぐ遊べるようになります！</p><div class="wip">🛠 Under Construction — Coming Soon</div></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夢日記</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:linear-gradient(135deg,#0d0b2e,#1a1145,#2d1b69);min-height:100vh;color:#e0d5f5}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 2s ease-in-out infinite alternate}
+@keyframes twinkle{0%{opacity:.2;transform:scale(.8)}100%{opacity:1;transform:scale(1.2)}}
+header{background:rgba(13,11,46,.8);backdrop-filter:blur(16px);padding:1rem 1.5rem;text-align:center;position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(139,92,246,.3)}
+header h1{font-size:1.5rem;background:linear-gradient(135deg,#c084fc,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.container{max-width:600px;margin:0 auto;padding:1rem;position:relative;z-index:1}
+.tabs{display:flex;gap:.4rem;margin-bottom:1rem}
+.tab{flex:1;padding:.5rem;text-align:center;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.2);border-radius:10px;cursor:pointer;font-size:.85rem;color:#c084fc;transition:all .2s}
+.tab.active{background:rgba(139,92,246,.25);border-color:#8b5cf6;color:#fff}
+.card{background:rgba(30,20,70,.7);backdrop-filter:blur(8px);border-radius:16px;padding:1.2rem;margin-bottom:1rem;border:1px solid rgba(139,92,246,.2);transition:transform .2s}
+.card h2{color:#c084fc;font-size:1.05rem;margin-bottom:.8rem}
+label{display:block;font-size:.82rem;color:#a78bfa;margin-bottom:.3rem;font-weight:600}
+input,textarea,select{width:100%;padding:.55rem .8rem;border:1.5px solid rgba(139,92,246,.3);border-radius:10px;font-size:.88rem;background:rgba(13,11,46,.6);color:#e0d5f5;outline:none;transition:border-color .2s;font-family:inherit;margin-bottom:.6rem}
+input:focus,textarea:focus{border-color:#8b5cf6}
+textarea{resize:vertical;min-height:80px}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:none;border-radius:10px;font-size:.88rem;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn:hover{transform:scale(1.03);box-shadow:0 4px 20px rgba(139,92,246,.4)}
+.btn-sm{padding:.35rem .7rem;font-size:.78rem}
+.btn-danger{background:#ef4444}
+.tag-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.tag-btn{padding:.3rem .7rem;border-radius:20px;border:1.5px solid rgba(139,92,246,.3);background:transparent;color:#c084fc;font-size:.78rem;cursor:pointer;transition:all .2s}
+.tag-btn.selected{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
+.dream-entry{background:rgba(30,20,70,.5);border-radius:12px;padding:1rem;margin-bottom:.7rem;border:1px solid rgba(139,92,246,.15);animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.dream-entry h3{color:#c084fc;font-size:.95rem;margin-bottom:.3rem}
+.dream-entry p{font-size:.83rem;color:#b8a5d9;line-height:1.6}
+.dream-tags{display:flex;gap:.3rem;margin-top:.4rem;flex-wrap:wrap}
+.dream-tag{font-size:.72rem;padding:.2rem .5rem;background:rgba(139,92,246,.2);border-radius:12px;color:#c084fc}
+.dream-date{font-size:.72rem;color:#7c6aad;margin-bottom:.3rem}
+.dream-actions{display:flex;gap:.3rem;margin-top:.5rem}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.stat-box{background:rgba(139,92,246,.12);border-radius:12px;padding:.8rem;text-align:center;border:1px solid rgba(139,92,246,.2)}
+.stat-num{font-size:1.8rem;font-weight:700;color:#c084fc}
+.stat-label{font-size:.75rem;color:#a78bfa;margin-top:.2rem}
+.search-bar{margin-bottom:1rem}
+.hidden{display:none}
+.empty{text-align:center;padding:2rem;color:#7c6aad;font-size:.88rem}
+@media(max-width:480px){header h1{font-size:1.3rem}.stat-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<header>
+<h1>💤 夢日記</h1>
+<p style="font-size:.75rem;color:#a78bfa;margin-top:.2rem">夢の世界を記録しよう</p>
+</header>
+<div class="container">
+<div class="tabs">
+<div class="tab active" onclick="switchTab('write')">記録する</div>
+<div class="tab" onclick="switchTab('history')">履歴</div>
+<div class="tab" onclick="switchTab('stats')">統計</div>
+</div>
+<div id="tab-write">
+<div class="card">
+<h2>🌙 新しい夢を記録</h2>
+<label>タイトル</label>
+<input id="dreamTitle" placeholder="夢のタイトル">
+<label>日付</label>
+<input type="date" id="dreamDate">
+<label>内容</label>
+<textarea id="dreamContent" placeholder="どんな夢を見ましたか？"></textarea>
+<label>タグ</label>
+<div class="tag-btns" id="tagBtns">
+<button class="tag-btn" data-tag="明晰夢" onclick="toggleTag(this)">明晰夢</button>
+<button class="tag-btn" data-tag="悪夢" onclick="toggleTag(this)">悪夢</button>
+<button class="tag-btn" data-tag="繰り返し" onclick="toggleTag(this)">繰り返し</button>
+<button class="tag-btn" data-tag="楽しい" onclick="toggleTag(this)">楽しい</button>
+<button class="tag-btn" data-tag="不思議" onclick="toggleTag(this)">不思議</button>
+<button class="tag-btn" data-tag="予知夢" onclick="toggleTag(this)">予知夢</button>
+<button class="tag-btn" data-tag="空を飛ぶ" onclick="toggleTag(this)">空を飛ぶ</button>
+</div>
+<label>鮮明度 (1-5)</label>
+<input type="range" id="dreamVivid" min="1" max="5" value="3" style="background:transparent">
+<div style="display:flex;justify-content:space-between;font-size:.72rem;color:#7c6aad;margin-bottom:.6rem"><span>ぼんやり</span><span>超鮮明</span></div>
+<button class="btn" onclick="saveDream()" style="width:100%;justify-content:center">🌙 記録する</button>
+</div>
+</div>
+<div id="tab-history" class="hidden">
+<div class="search-bar"><input id="searchInput" placeholder="🔍 夢を検索..." oninput="renderHistory()"></div>
+<div id="historyList"></div>
+</div>
+<div id="tab-stats" class="hidden">
+<div class="card"><h2>📊 夢の統計</h2><div id="statsContent"></div></div>
+</div>
+</div>
+<script>
+let dreams=JSON.parse(localStorage.getItem('dreamDiary')||'[]');
+document.getElementById('dreamDate').value=new Date().toISOString().split('T')[0];
+(function(){const s=document.getElementById('stars');for(let i=0;i<60;i++){const d=document.createElement('div');d.className='star';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.style.width=d.style.height=(.5+Math.random()*2)+'px';d.style.animationDelay=Math.random()*3+'s';d.style.animationDuration=(1+Math.random()*2)+'s';s.appendChild(d)}})();
+function switchTab(t){document.querySelectorAll('.tab').forEach((el,i)=>{const tabs=['write','history','stats'];el.classList.toggle('active',tabs[i]===t)});['write','history','stats'].forEach(n=>document.getElementById('tab-'+n).classList.toggle('hidden',n!==t));if(t==='history')renderHistory();if(t==='stats')renderStats()}
+let selectedTags=[];
+function toggleTag(el){const t=el.dataset.tag;if(selectedTags.includes(t)){selectedTags=selectedTags.filter(x=>x!==t);el.classList.remove('selected')}else{selectedTags.push(t);el.classList.add('selected')}}
+function saveDream(){const title=document.getElementById('dreamTitle').value.trim();const content=document.getElementById('dreamContent').value.trim();const date=document.getElementById('dreamDate').value;const vivid=+document.getElementById('dreamVivid').value;if(!title||!content){alert('タイトルと内容を入力してください');return}
+dreams.unshift({title,content,date,tags:[...selectedTags],vivid,id:Date.now()});localStorage.setItem('dreamDiary',JSON.stringify(dreams));document.getElementById('dreamTitle').value='';document.getElementById('dreamContent').value='';selectedTags=[];document.querySelectorAll('.tag-btn').forEach(b=>b.classList.remove('selected'));document.getElementById('dreamVivid').value=3;alert('夢を記録しました 🌙')}
+function renderHistory(){const q=document.getElementById('searchInput').value.trim().toLowerCase();const el=document.getElementById('historyList');const filtered=q?dreams.filter(d=>d.title.toLowerCase().includes(q)||d.content.toLowerCase().includes(q)||d.tags.some(t=>t.includes(q))):dreams;
+if(!filtered.length){el.innerHTML='<div class="empty">まだ夢が記録されていません</div>';return}
+el.innerHTML=filtered.map(d=>`<div class="dream-entry"><div class="dream-date">📅 ${d.date} ｜ 鮮明度: ${'★'.repeat(d.vivid)}${'☆'.repeat(5-d.vivid)}</div><h3>${d.title}</h3><p>${d.content.substring(0,120)}${d.content.length>120?'...':''}</p><div class="dream-tags">${d.tags.map(t=>`<span class="dream-tag">${t}</span>`).join('')}</div><div class="dream-actions"><button class="btn btn-sm btn-danger" onclick="deleteDream(${d.id})">削除</button></div></div>`).join('')}
+function deleteDream(id){if(!confirm('この夢を削除しますか？'))return;dreams=dreams.filter(d=>d.id!==id);localStorage.setItem('dreamDiary',JSON.stringify(dreams));renderHistory()}
+function renderStats(){const el=document.getElementById('statsContent');const tagCount={};dreams.forEach(d=>d.tags.forEach(t=>{tagCount[t]=(tagCount[t]||0)+1}));const avgVivid=dreams.length?((dreams.reduce((s,d)=>s+d.vivid,0)/dreams.length).toFixed(1)):0;
+const thisMonth=dreams.filter(d=>{const dm=new Date(d.date);const now=new Date();return dm.getMonth()===now.getMonth()&&dm.getFullYear()===now.getFullYear()}).length;
+const topTag=Object.entries(tagCount).sort((a,b)=>b[1]-a[1])[0];
+el.innerHTML=`<div class="stat-grid"><div class="stat-box"><div class="stat-num">${dreams.length}</div><div class="stat-label">記録された夢</div></div><div class="stat-box"><div class="stat-num">${thisMonth}</div><div class="stat-label">今月の夢</div></div><div class="stat-box"><div class="stat-num">${avgVivid}</div><div class="stat-label">平均鮮明度</div></div><div class="stat-box"><div class="stat-num">${topTag?topTag[0]:'---'}</div><div class="stat-label">最多タグ</div></div></div>${Object.keys(tagCount).length?`<div style="margin-top:1rem"><h3 style="font-size:.9rem;color:#c084fc;margin-bottom:.5rem">タグ分布</h3>${Object.entries(tagCount).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`<div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem"><span style="font-size:.78rem;width:60px;color:#a78bfa">${t}</span><div style="flex:1;height:8px;background:rgba(139,92,246,.15);border-radius:4px;overflow:hidden"><div style="height:100%;width:${(c/dreams.length*100)}%;background:linear-gradient(90deg,#8b5cf6,#c084fc);border-radius:4px"></div></div><span style="font-size:.72rem;color:#7c6aad">${c}</span></div>`).join('')}</div>`:''}`}
+</script>
+</body>
+</html>
