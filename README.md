@@ -19,3 +19,11 @@ open index.html
 
 - ブラウザだけで完結する夢日記アプリ
 - データはlocalStorageに保存（該当する場合）
+
+## デモ
+
+https://toukanno.github.io/dream-diary/
+
+## ライセンス
+
+[MIT License](LICENSE)
